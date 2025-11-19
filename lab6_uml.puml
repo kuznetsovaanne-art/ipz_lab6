@@ -1,0 +1,79 @@
+@startuml
+class work6.task2.ConcreteTableFactory {
++ RelationTable createTable(String)
+}
+
+interface work6.task2.TableFactory {
+~ RelationTable createTable(String)
+}
+
+class work6.task1.CompositeExpression {
+- String operator
+- List<ExpressionElement> operands
++ int evaluate(VariableMap)
+}
+
+
+class work6.task1.ExpressionBuilder {
+- String operator
+- List<ExpressionElement> operands
++ ExpressionBuilder addOperand(ExpressionElement)
++ ExpressionBuilder setOperator(String)
++ ExpressionElement build()
+}
+
+
+class work6.task2.RelationTable {
+- String tableName
+- List<String> columns
+- List<Map<String,Object>> rows
++ void setColumns(List<String>)
++ void addRow(Map<String,Object>)
++ List<Map<String,Object>> getRows()
++ void display()
+}
+
+
+class work6.task2.CartesianProductBuilder {
++ RelationTable combine(RelationTable,RelationTable)
+}
+
+class work6.task1.VariableExpression {
+- String variable
++ int evaluate(VariableMap)
+}
+
+
+class work6.task1.VariableMap {
+- Map<String,Integer> variables
++ void put(String,int)
++ int get(String)
+}
+
+
+class work6.task1.ExpressionEvaluator {
++ int evaluate(ExpressionElement,VariableMap)
+}
+
+interface work6.task2.Table {
+~ void display()
+}
+
+class work6.task2.FilteresProductBuilder {
++ RelationTable combine(RelationTable,RelationTable)
+}
+
+class work6.Main {
++ {static} void main(String[])
+}
+
+abstract class work6.task1.ExpressionElement {
++ {abstract}int evaluate(VariableMap)
+}
+
+
+
+work6.task2.TableFactory <|.. work6.task2.ConcreteTableFactory
+work6.task1.ExpressionElement <|-- work6.task1.CompositeExpression
+work6.task1.ExpressionElement <|-- work6.task1.VariableExpression
+@enduml
